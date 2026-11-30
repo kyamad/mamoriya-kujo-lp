@@ -40,10 +40,10 @@ img[src*="update-20261129/warranty-"]{aspect-ratio:3;object-fit:contain;height:a
 /* Same checklist structure and palette, refreshed photography and wording. */
 .g-symptoms{max-width:1100px;margin:0 auto 40px;color:#111;container-type:inline-size}
 .g-symptoms-inner{position:relative;isolation:isolate;padding:50px 55px 65px;overflow:hidden}
-.g-symptoms-inner:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#7779,#222b),url('../_mock/adobe-stock/house-80549115-preview.jpg') center/cover;filter:grayscale(1)}
+.g-symptoms-inner:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#7779,#222b),url('assets/licensed-stock/house-80549115-preview.jpg') center/cover;filter:grayscale(1)}
 .g-symptoms h2{position:relative;z-index:2;color:white;font-size:clamp(24px,4.2cqw,48px);font-weight:900;line-height:1.5;text-shadow:0 2px 10px #444;margin:0 0 12px}
 .g-symptoms-lead{position:relative;z-index:2;font-size:clamp(17px,2.6cqw,28px);font-weight:800;line-height:1.6;color:white;text-shadow:0 2px 7px #444;margin:0 0 26px}
-.g-symptoms-person{position:absolute;z-index:-1;right:0;top:40px;width:34%;height:250px;background:url('../_mock/adobe-stock/customer-547072089.jpg') 67% 20%/cover;filter:grayscale(1);mask-image:radial-gradient(ellipse at 65% 50%,#000 35%,transparent 75%)}
+.g-symptoms-person{position:absolute;z-index:-1;right:0;top:40px;width:34%;height:250px;background:url('assets/licensed-stock/customer-547072089.jpg') 67% 20%/cover;filter:grayscale(1);mask-image:radial-gradient(ellipse at 65% 50%,#000 35%,transparent 75%)}
 .g-symptoms ul{list-style:none;background:#fff;border-radius:12px;padding:28px 32px;margin:0 0 30px;box-shadow:2px 4px 7px #0004}
 .g-symptoms li{position:relative;padding-left:36px;font-size:clamp(16px,2.7cqw,29px);font-weight:800;line-height:1.65;margin:0 0 10px}
 .g-symptoms li:last-child{margin-bottom:0}
