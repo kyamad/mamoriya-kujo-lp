@@ -1,4 +1,4 @@
-.hg-ticker[data-area-ticker][hidden]{display:none!important}
-.hg-ticker[data-area-ticker] .hg-ticker__track{gap:0!important;padding:7px 0!important;animation-duration:var(--area-duration,60s)!important}
-.hg-ticker__group{display:inline-flex;gap:12px;padding-right:12px;flex-shrink:0}
-@media(prefers-reduced-motion:reduce){.hg-ticker[data-area-ticker] .hg-ticker__track{animation:none!important}.hg-ticker[data-area-ticker] .hg-ticker__viewport{overflow-x:auto!important}}
+.mk-ticker[data-area-ticker][hidden]{display:none!important}
+.mk-ticker[data-area-ticker] .mk-ticker__track{gap:0!important;padding:7px 0!important;animation-duration:var(--area-duration,60s)!important}
+.mk-ticker__group{display:inline-flex;gap:12px;padding-right:12px;flex-shrink:0}
+@media(prefers-reduced-motion:reduce){.mk-ticker[data-area-ticker] .mk-ticker__track{animation:none!important}.mk-ticker[data-area-ticker] .mk-ticker__viewport{overflow-x:auto!important}}

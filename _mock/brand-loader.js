@@ -322,7 +322,7 @@
     var exampleLabels = ['ネズミ', 'タヌキ', 'アナグマ', 'アライグマ', 'ヘビ', 'ハクビシン', 'イタチ', 'コウモリ', 'トコジラミ'];
     appendMarkup(document.querySelector('.example_wrap'), 'v2-example-list',
       exampleLabels.map(function (label, index) {
-        return '<div class="v2-example-card"><div><img src="/wp-content/themes/magokoroLP/img/example_img' + (index + 1) + '.webp" alt="' + label + '"></div><span>' + label + '</span></div>';
+        return '<div class="v2-example-card"><div><img src="/wp-content/themes/mamoriyaLP/img/example_img' + (index + 1) + '.webp" alt="' + label + '"></div><span>' + label + '</span></div>';
       }).join(''));
 
     if (usesFocusedHero) {
@@ -370,7 +370,7 @@
 
     if (theme === 'v4') {
       appendMarkup(document.querySelector('.solution'), 'v4-solution-panel',
-        '<img src="/wp-content/themes/magokoroLP/img/voice_heading_img.webp" alt="害獣駆除スタッフ">' +
+        '<img src="/wp-content/themes/mamoriyaLP/img/voice_heading_img.webp" alt="害獣駆除スタッフ">' +
         '<div class="v4-solution-copy">' +
           '<span>駆除から再発防止まで</span>' +
           '<h2>プロの技術で、<br><strong>原因から解決。</strong></h2>' +

@@ -2,7 +2,7 @@
 (() => {
   const variant = new URLSearchParams(location.search).get('logo') || '7-b';
   if (!['1-a', '7-b'].includes(variant)) return;
-  const logo = document.querySelector('.hg-fv__logo');
+  const logo = document.querySelector('.mk-fv__logo');
   if (!logo) return;
   const frame = document.createElement('span');
   frame.className = `logo-candidate logo-candidate--${variant}`;

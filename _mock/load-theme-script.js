@@ -8,5 +8,5 @@
  */
 (function () {
   if (window.MOCK_FIXES && !document.querySelector('.popup_bg')) return;
-  document.write('<script src="/wp-content/themes/magokoroLP/js/script.js"><\/script>');
+  document.write('<script src="/wp-content/themes/mamoriyaLP/js/script.js"><\/script>');
 })();

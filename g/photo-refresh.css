@@ -13,8 +13,8 @@ img[src="assets/photo-refresh/ex_01.png"]{aspect-ratio:941/1672;object-fit:conta
 /* Preserve source-banner geometry, including the original mobile crop of padded warranty banners. */
 img[src*="photo-refresh/SP_img_hosho_banner"]{aspect-ratio:4.4!important;object-fit:cover!important;width:100%;height:auto}
 @media(min-width:768px){img[src*="photo-refresh/SP_img_hosho_banner"]{aspect-ratio:3!important;object-fit:contain!important}}
-.hg-fv__photo-img{aspect-ratio:900/736;object-fit:cover;object-position:68% center;mask-image:linear-gradient(to right,transparent,#000 22%);-webkit-mask-image:linear-gradient(to right,transparent,#000 22%)}
-.hg-fv__photo{mix-blend-mode:multiply}
+.mk-fv__photo-img{aspect-ratio:900/736;object-fit:cover;object-position:68% center;mask-image:linear-gradient(to right,transparent,#000 22%);-webkit-mask-image:linear-gradient(to right,transparent,#000 22%)}
+.mk-fv__photo{mix-blend-mode:multiply}
 .reason-sec__item-asset{aspect-ratio:1096/752;object-fit:cover}
 .flow-sec__list-asset{aspect-ratio:3/2;object-fit:cover}
 .reassurance-person img{aspect-ratio:1600/1847;object-fit:cover;object-position:70% center;border-radius:16px}
@@ -31,7 +31,7 @@ img[src*="photo-refresh/SP_img_hosho_banner"]{aspect-ratio:4.4!important;object-
  .g-case-illustration p{font-size:2.6cqw;top:17%;left:5%;width:90%}
  .g-case-labels{top:29%;font-size:3cqw}
  .g-case-illustration>img{top:38%;height:59%}
- .hg-fv__photo-img{mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
+ .mk-fv__photo-img{mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
 }
 @media(max-width:767px){img[src^="assets/photo-refresh/voice-03.png"]{aspect-ratio:1536/1850}}
 

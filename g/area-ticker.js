@@ -1,6 +1,6 @@
 (()=>{
  const box=document.querySelector('[data-area-ticker]');if(!box)return;
- const track=box.querySelector('.hg-ticker__track');
+ const track=box.querySelector('.mk-ticker__track');
  const endpoint=new URL('areas-api.php',location.hostname==='kyamad.github.io'?'https://mamoriya-kujo.com/':document.currentScript.src);
  // One random anchor per page visit; polling never reshuffles an unchanged list.
  const randomStart=Math.random();
@@ -16,8 +16,8 @@
   const areas=orderedAreas(payload.areas,payload.prefecture);
   const key=payload.date+'|'+payload.revision+'|'+areas.map(a=>a.id+':'+a.label).join(',');if(key===last)return;last=key;
   track.replaceChildren();box.hidden=!areas.length;if(box.hidden)return;
-  const group=document.createElement('div');group.className='hg-ticker__group';
-  areas.forEach(a=>{const item=document.createElement('span');item.className='hg-ticker__item';const d=document.createElement('span');d.className='d';d.textContent=payload.date;const p=document.createElement('span');p.className='p';p.textContent=a.label;item.append(d,p);group.append(item)});
+  const group=document.createElement('div');group.className='mk-ticker__group';
+  areas.forEach(a=>{const item=document.createElement('span');item.className='mk-ticker__item';const d=document.createElement('span');d.className='d';d.textContent=payload.date;const p=document.createElement('span');p.className='p';p.textContent=a.label;item.append(d,p);group.append(item)});
   while(group.children.length<8)areas.forEach((a,i)=>group.append(group.children[i].cloneNode(true)));
   const copy=group.cloneNode(true);copy.setAttribute('aria-hidden','true');track.append(group,copy);
   // Restart at the chosen area after a saved change (not on unchanged polling).

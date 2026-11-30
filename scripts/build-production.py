@@ -7,7 +7,7 @@ if out.exists():
     raise SystemExit('Use a new empty output directory')
 out.mkdir(parents=True)
 for p in (root/'g').iterdir():
-    if p.is_dir(): shutil.copytree(p, out/p.name)
+    if p.is_dir(): shutil.copytree(p, out/p.name, ignore=shutil.ignore_patterns('*.md', '*.py', '*.swift', '*.log', 'generation-record.json', 'source-manifest.json'))
     elif p.suffix in {'.html','.css','.js','.php'} and p.name != 'preview-guard.js': shutil.copy2(p,out/p.name)
 # Bring across shared resources that G actually references (including CSS dependencies).
 queue = list(out.rglob('*.html'))+list(out.rglob('*.css'))+list(out.glob('*.js'))
@@ -34,13 +34,13 @@ while queue:
     p.write_text(s)
 html=(out/'index.html').read_text()
 html=html.replace('<meta name="robots" content="noindex,nofollow">','').replace('<script src="preview-guard.js"></script>','')
-for sid in ('hg24-src-capture','snow-monkey-forms-js-before','snow-monkey-forms-js','snow-monkey-forms-js-after'):
+for sid in ('mk-src-capture','snow-monkey-forms-js-before','snow-monkey-forms-js','snow-monkey-forms-js-after'):
     html=re.sub(r'<script\b[^>]*\bid="'+sid+r'"[^>]*>.*?</script>','',html,flags=re.S)
 html=re.sub(r'<script[^>]*class="yoast-schema-graph"[^>]*>.*?</script>','',html,flags=re.S)
 html=re.sub(r'<meta name="(?:ti-site-data|google-site-verification|generator|msapplication-TileImage)"[^>]*>','',html)
-html=html.replace('content="https://houseguard24.saki-x.jp"','content="https://mamoriya-kujo.com/"').replace('https://kyamad.github.io/mamoriya-kujo-lp/g/','https://mamoriya-kujo.com/')
+html=html.replace('content="https://mamoriya-kujo.com"','content="https://mamoriya-kujo.com/"').replace('https://kyamad.github.io/mamoriya-kujo-lp/g/','https://mamoriya-kujo.com/')
 html=html.replace('<head>','<head>\n<link rel="canonical" href="https://mamoriya-kujo.com/">')
-html=html.replace('content="assets/mamoriya/og-image-houseguard24-1200x630-1.jpg"','content="https://mamoriya-kujo.com/assets/mamoriya/og-image-houseguard24-1200x630-1.jpg"')
+html=html.replace('content="assets/mamoriya/social-card.png"','content="https://mamoriya-kujo.com/assets/mamoriya/social-card.png"')
 gtm='''<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KQGQ6PK3');</script>'''
 html=html.replace('<!-- Google Tag Manager -->\n\n','<!-- Google Tag Manager -->\n'+gtm+'\n')
 html=html.replace('<!-- Google Tag Manager (noscript) -->\n\n','<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQGQ6PK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n')
@@ -57,6 +57,10 @@ s=s.replace('</head>',gtm+'\n</head>');p.write_text(s)
 (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mamoriya-kujo.com/</loc></url><url><loc>https://mamoriya-kujo.com/privacy/</loc></url></urlset>')
 # HTTPS and canonical host; leave ACME validation accessible.
 (out/'.htaccess').write_text('DirectoryIndex index.html\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{REQUEST_URI} !^/\\.well-known/\nRewriteCond %{HTTPS} !=on [OR]\nRewriteCond %{HTTP_HOST} ^www\\.mamoriya-kujo\\.com$ [NC]\nRewriteRule ^ https://mamoriya-kujo.com%{REQUEST_URI} [R=301,L]\n</IfModule>\n')
+# Keep public access suspended until a separate explicit launch decision.
+suspension = 'ErrorDocument 503 " "\n<IfModule mod_headers.c>\nHeader always set Cache-Control "no-store, max-age=0"\n</IfModule>\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{REQUEST_URI} !^/\\.well-known/\nRewriteRule ^ - [R=503,L]\n</IfModule>\n'
+htaccess = out/'.htaccess'
+htaccess.write_text(suspension + htaccess.read_text())
 # Normalize public asset permissions instead of preserving private local modes.
 for p in out.rglob('*'):
     p.chmod(0o755 if p.is_dir() else 0o644)

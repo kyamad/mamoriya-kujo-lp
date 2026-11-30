@@ -102,24 +102,13 @@ campaign banner below the hero contact actions.
 section palettes were added. Includes the proof-bubble spacing fix.
 Its CSS is isolated in `_mock/approach-f.css`; current E remains unchanged.
 
-### Approach G — reference capture
+### G案（現在の採用版）
 
-`?approach=g` redirects to `g/`, a standalone capture of
-https://houseguard24.saki-x.jp/ taken on 2026-11-28. A–F remain independent.
-285 presentation assets are stored locally; source URLs are recorded in
-`g/source-manifest.json`. Original branding, text and imagery remain for the
-requested reference stage. No own-company substitutions have been applied.
+`g/` が採用版です。ロゴ7-B、電話0120-880-778、LINE相談を使用します。
+GitHub Pagesはデザイン確認用で、外部操作・計測は抑止しています。
 
-Tracking, abandoned-form capture, and nonce refresh are omitted. The capture is
-noindex/nofollow; `g/preview-guard.js` blocks telephone/external-link actions,
-form submission and outbound requests. On-page navigation and form steps remain
-interactive. This is a static design preview, not a copy of the source backend.
+2026-12-01: 公開アセットの名称を自社用に統一し、未使用画像・制作記録を除外。
+画像、CSS、JSの参照先を変更する場合は、PC/スマホと遅延読み込みも確認してください。
 
-`python3 scripts/import-reference-g.py` regenerates from the fetched HTML at
-`/private/tmp/houseguard-source.html`; review changes before re-importing.
-
-G company/policy customization (2026-11-28): company and representative/address
-come from the existing own-company LP. Unknown branches are omitted; the company telephone row retains the
-requested placeholder 0120-000-000. G uses its own `g/privacy/` policy and plain-text K-TEC copyright.
-Other reference content remains pending replacement. Re-importing the source
-will overwrite these edits; do not re-run the importer over the customized G.
+本番用パッケージ: `python3 scripts/build-production.py /absolute/path/to/new-output`
+本番サイトは停止中です。公開再開は別途指示があるまで行わないでください。

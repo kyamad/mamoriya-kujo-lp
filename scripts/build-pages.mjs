@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = process.cwd();
 const output = path.join(root, '_site');
 const basePath = '/mamoriya-kujo-lp/';
-const excluded = new Set(['.git', '.github', '_site', 'scripts']);
+const excluded = new Set(['.git', '.github', '_site', 'scripts', 'tests']);
 
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
@@ -14,7 +14,7 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   fs.cpSync(path.join(root, entry.name), path.join(output, entry.name), {
     recursive: true,
     filter(source) {
-      return !source.split(path.sep).some((part) => excluded.has(part));
+      return !source.split(path.sep).some((part) => excluded.has(part)) && !/\.(?:md|py|swift|log)$/i.test(source) && !/(?:generation-record|source-manifest)\.json$/.test(source);
     },
   });
 }
