@@ -8,3 +8,13 @@ html[data-review-ratings="off"] .hg-voice__card::after{content:"";position:absol
 .hg-voice__slide:nth-child(5){--rating-x:7.5%;--rating-y:36.7cqw;--rating-w:16.5%;--rating-h:17cqw}
 .hg-voice__slide:nth-child(6){--rating-x:3%;--rating-y:37.3cqw;--rating-w:18.5%;--rating-h:16cqw}
 .hg-voice__slide:nth-child(7){--rating-x:3%;--rating-y:36.5cqw;--rating-w:17%;--rating-h:17cqw}
+
+/* Google artwork can be restored independently of ratings. */
+html[data-review-google-logo="off"] .hg-voice__card::before{content:"";position:absolute;pointer-events:none;z-index:2;left:var(--rating-x);top:var(--google-y);width:var(--rating-w);height:6cqw;background:#fff}
+.hg-voice__slide:nth-child(1){--google-y:34.6cqw}
+.hg-voice__slide:nth-child(2){--google-y:33.3cqw}
+.hg-voice__slide:nth-child(3){--google-y:37.2cqw}
+.hg-voice__slide:nth-child(4){--google-y:32.3cqw}
+.hg-voice__slide:nth-child(5){--google-y:31.7cqw}
+.hg-voice__slide:nth-child(6){--google-y:32.3cqw}
+.hg-voice__slide:nth-child(7){--google-y:31.6cqw}

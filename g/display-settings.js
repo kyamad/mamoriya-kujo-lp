@@ -2,9 +2,11 @@
 const G_DISPLAY_SETTINGS = Object.freeze({
   reviewBanner: false,
   reviewRatings: false,
+  reviewGoogleLogo: false,
 });
 document.documentElement.dataset.reviewBanner = G_DISPLAY_SETTINGS.reviewBanner ? 'on' : 'off';
 document.documentElement.dataset.reviewRatings = G_DISPLAY_SETTINGS.reviewRatings ? 'on' : 'off';
+document.documentElement.dataset.reviewGoogleLogo = G_DISPLAY_SETTINGS.reviewGoogleLogo ? 'on' : 'off';
 // Hide the rating from image descriptions too, while preserving its original value for restoration.
 document.addEventListener('DOMContentLoaded', () => {
   if (G_DISPLAY_SETTINGS.reviewRatings) return;
