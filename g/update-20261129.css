@@ -143,3 +143,7 @@ img[src$="/ttl_list.webp"]{width:100%;height:auto;aspect-ratio:4;object-fit:cove
 .cost-block__text{font-size:3cqw;line-height:1.45;margin:0 0 1.8cqw;background:rgba(255,255,255,.88)}
 .cost-block__points{padding:.6cqw .4cqw;flex-wrap:nowrap;border-radius:3cqw}
 .cost-block__points li{font-size:2.35cqw;line-height:1.3;padding:.4cqw 1cqw;margin:0}
+
+/* Replacement portrait: retain native banner proportions and existing text columns. */
+.g-prevention-photo{width:42%;height:60%;clip-path:none;mask-image:linear-gradient(to right,#000 85%,transparent);-webkit-mask-image:linear-gradient(to right,#000 85%,transparent)}
+.g-prevention-photo img{width:245%!important;left:-85%;top:8%;height:auto!important;object-fit:contain;object-position:center}

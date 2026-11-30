@@ -1,0 +1,31 @@
+{
+  "mode": "built-in image_gen",
+  "source": "https://stock.adobe.com/jp/images/白背景の作業服を着た若い日本人男性のポートレート/2199109748",
+  "preview": "_mock/adobe-stock/staff-2199109748-preview.jpg",
+  "tasks": [
+    [
+      "hero",
+      "g/assets/refinement-20261129/hero.webp",
+      true,
+      "Replace the man in image 1 with the different smiling clean-shaven man in image 2, wearing his clean white work jacket without a tie. Keep EXACT canvas aspect 3:2, head size, body silhouette bounds and location from image 1 (head centered about 55% x, top 12%; torso down to bottom). Similar three-quarter body turned to left. True alpha transparent background with immaculate hair edges, no white halo. Preserve preview watermark from source on clothing."
+    ],
+    [
+      "cost",
+      "g/assets/photo-refresh/img_cost_01.png",
+      false,
+      "Edit image 1: replace ONLY the man on the LEFT with the different smiling man from image 2, in his clean white work jacket, no tie, making same OK hand gesture. Keep person size, head bounds, all Japanese typography, all text EXACTLY, whitespace, white background, card border and EXACT 1588:888 aspect ratio unchanged. Preserve source preview watermarks on person. Do not add any text in blank lower right."
+    ],
+    [
+      "measures",
+      "g/assets/photo-refresh/img_measures_02_sp-10year.png",
+      false,
+      "Edit image 1: replace ONLY the small pointing man in upper LEFT with the different smiling man from image 2 in clean white work jacket without tie, same pointing hand and clipboard pose. Keep exact image1 aspect ratio, all Japanese text EXACTLY, text sizes and placements, background, spacing, graphic panels unchanged. Preserve source preview watermark on person. No other change."
+    ]
+  ],
+  "outputs": {
+    "hero": "/Users/yamadakousei/.codex/generated_images/01a21223-b513-7291-a2ef-d5d22eb975d3/exec-c0f28c6e-4bba-4b3d-9b91-7ad240799966.png",
+    "cost": "/Users/yamadakousei/.codex/generated_images/01a21223-b513-7291-a2ef-d5d22eb975d3/exec-bc84dc62-5cec-42c0-b918-d162d1b30367.png",
+    "measures": "/Users/yamadakousei/.codex/generated_images/01a21223-b513-7291-a2ef-d5d22eb975d3/exec-9363b3ba-19b6-4604-ad7e-000c4195d3ca.png"
+  },
+  "note": "Hero alpha cleanup; prevention reuses same transparent portrait. Unlicensed stock preview watermarks retained."
+}
