@@ -2,7 +2,9 @@
 .hg-fv__logo .logo-candidate{display:block;position:relative;overflow:hidden;width:150px;aspect-ratio:710/215;mix-blend-mode:multiply}
 .hg-fv__logo .logo-candidate img{position:absolute!important;width:267.323944%!important;max-width:none!important;height:auto!important;left:-4.225352%;top:-37.209302%;filter:none!important}
 .hg-fv__logo .logo-candidate--7-b{aspect-ratio:710/195}
-.hg-fv__logo .logo-candidate--7-b img{top:-612.820513%}
+.hg-fv__logo .logo-candidate--7-b{mix-blend-mode:normal}
+.hg-fv__logo .logo-candidate--7-b img{width:104%!important;left:-2.15%;top:-24.5%}
+.hg-fv__logo:has(.logo-candidate--7-b){mix-blend-mode:normal}
 @media(max-width:767px){.hg-fv__logo .logo-candidate{width:146px}}
 @media(max-width:390px){.hg-fv__logo .logo-candidate{width:128px}}
 /* Keep the original logo slot height so neither candidate shifts the hero. */
