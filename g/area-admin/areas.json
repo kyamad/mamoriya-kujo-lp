@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "tokyo",
+    "name": "東京都",
+    "areas": [
+      {
+        "id": "tokyo-0",
+        "name": "千代田区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-1",
+        "name": "中央区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-2",
+        "name": "港区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-3",
+        "name": "新宿区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-4",
+        "name": "文京区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-5",
+        "name": "渋谷区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-6",
+        "name": "台東区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-7",
+        "name": "墨田区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-8",
+        "name": "江東区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-9",
+        "name": "荒川区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-10",
+        "name": "足立区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-11",
+        "name": "葛飾区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-12",
+        "name": "江戸川区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-13",
+        "name": "品川区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-14",
+        "name": "目黒区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-15",
+        "name": "大田区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-16",
+        "name": "世田谷区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-17",
+        "name": "中野区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-18",
+        "name": "杉並区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-19",
+        "name": "練馬区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-20",
+        "name": "豊島区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-21",
+        "name": "北区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-22",
+        "name": "板橋区",
+        "group": "東京23区"
+      },
+      {
+        "id": "tokyo-23",
+        "name": "八王子市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-24",
+        "name": "立川市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-25",
+        "name": "武蔵野市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-26",
+        "name": "三鷹市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-27",
+        "name": "青梅市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-28",
+        "name": "府中市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-29",
+        "name": "昭島市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-30",
+        "name": "調布市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-31",
+        "name": "町田市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-32",
+        "name": "小金井市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-33",
+        "name": "小平市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-34",
+        "name": "日野市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-35",
+        "name": "東村山市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-36",
+        "name": "国分寺市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-37",
+        "name": "国立市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-38",
+        "name": "福生市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-39",
+        "name": "狛江市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-40",
+        "name": "東大和市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-41",
+        "name": "清瀬市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-42",
+        "name": "東久留米市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-43",
+        "name": "武蔵村山市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-44",
+        "name": "多摩市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-45",
+        "name": "稲城市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-46",
+        "name": "羽村市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-47",
+        "name": "あきる野市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-48",
+        "name": "西東京市",
+        "group": "市・郡"
+      },
+      {
+        "id": "tokyo-49",
+        "name": "西多摩郡",
+        "group": "市・郡"
+      }
+    ],
+    "source": "https://suumo.jp/chintai/tokyo/city/"
+  },
+  {
+    "id": "kanagawa",
+    "name": "神奈川県",
+    "areas": [
+      {
+        "id": "kanagawa-0",
+        "name": "横浜市鶴見区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-1",
+        "name": "横浜市神奈川区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-2",
+        "name": "横浜市西区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-3",
+        "name": "横浜市中区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-4",
+        "name": "横浜市南区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-5",
+        "name": "横浜市保土ケ谷区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-6",
+        "name": "横浜市磯子区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-7",
+        "name": "横浜市金沢区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-8",
+        "name": "横浜市港北区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-9",
+        "name": "横浜市戸塚区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-10",
+        "name": "横浜市港南区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-11",
+        "name": "横浜市旭区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-12",
+        "name": "横浜市緑区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-13",
+        "name": "横浜市瀬谷区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-14",
+        "name": "横浜市栄区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-15",
+        "name": "横浜市泉区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-16",
+        "name": "横浜市青葉区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-17",
+        "name": "横浜市都筑区",
+        "group": "横浜市"
+      },
+      {
+        "id": "kanagawa-18",
+        "name": "川崎市川崎区",
+        "group": "川崎市"
+      },
+      {
+        "id": "kanagawa-19",
+        "name": "川崎市幸区",
+        "group": "川崎市"
+      },
+      {
+        "id": "kanagawa-20",
+        "name": "川崎市中原区",
+        "group": "川崎市"
+      },
+      {
+        "id": "kanagawa-21",
+        "name": "川崎市高津区",
+        "group": "川崎市"
+      },
+      {
+        "id": "kanagawa-22",
+        "name": "川崎市多摩区",
+        "group": "川崎市"
+      },
+      {
+        "id": "kanagawa-23",
+        "name": "川崎市宮前区",
+        "group": "川崎市"
+      },
+      {
+        "id": "kanagawa-24",
+        "name": "川崎市麻生区",
+        "group": "川崎市"
+      },
+      {
+        "id": "kanagawa-25",
+        "name": "相模原市緑区",
+        "group": "相模原市"
+      },
+      {
+        "id": "kanagawa-26",
+        "name": "相模原市中央区",
+        "group": "相模原市"
+      },
+      {
+        "id": "kanagawa-27",
+        "name": "相模原市南区",
+        "group": "相模原市"
+      },
+      {
+        "id": "kanagawa-28",
+        "name": "横須賀市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-29",
+        "name": "平塚市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-30",
+        "name": "鎌倉市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-31",
+        "name": "藤沢市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-32",
+        "name": "小田原市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-33",
+        "name": "茅ヶ崎市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-34",
+        "name": "逗子市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-35",
+        "name": "三浦市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-36",
+        "name": "秦野市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-37",
+        "name": "厚木市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-38",
+        "name": "大和市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-39",
+        "name": "伊勢原市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-40",
+        "name": "海老名市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-41",
+        "name": "座間市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-42",
+        "name": "南足柄市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-43",
+        "name": "綾瀬市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-44",
+        "name": "三浦郡葉山町",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-45",
+        "name": "高座郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-46",
+        "name": "中郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-47",
+        "name": "足柄上郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-48",
+        "name": "愛甲郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "kanagawa-49",
+        "name": "足柄下郡",
+        "group": "その他の市・郡"
+      }
+    ],
+    "source": "https://suumo.jp/chintai/kanagawa/city/"
+  },
+  {
+    "id": "saitama",
+    "name": "埼玉県",
+    "areas": [
+      {
+        "id": "saitama-0",
+        "name": "さいたま市西区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-1",
+        "name": "さいたま市北区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-2",
+        "name": "さいたま市大宮区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-3",
+        "name": "さいたま市見沼区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-4",
+        "name": "さいたま市中央区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-5",
+        "name": "さいたま市桜区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-6",
+        "name": "さいたま市浦和区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-7",
+        "name": "さいたま市南区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-8",
+        "name": "さいたま市緑区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-9",
+        "name": "さいたま市岩槻区",
+        "group": "さいたま市"
+      },
+      {
+        "id": "saitama-10",
+        "name": "川越市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-11",
+        "name": "熊谷市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-12",
+        "name": "川口市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-13",
+        "name": "行田市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-14",
+        "name": "秩父市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-15",
+        "name": "所沢市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-16",
+        "name": "飯能市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-17",
+        "name": "加須市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-18",
+        "name": "本庄市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-19",
+        "name": "東松山市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-20",
+        "name": "春日部市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-21",
+        "name": "狭山市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-22",
+        "name": "羽生市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-23",
+        "name": "鴻巣市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-24",
+        "name": "深谷市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-25",
+        "name": "上尾市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-26",
+        "name": "草加市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-27",
+        "name": "越谷市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-28",
+        "name": "蕨市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-29",
+        "name": "戸田市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-30",
+        "name": "入間市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-31",
+        "name": "朝霞市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-32",
+        "name": "志木市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-33",
+        "name": "和光市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-34",
+        "name": "新座市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-35",
+        "name": "桶川市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-36",
+        "name": "久喜市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-37",
+        "name": "北本市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-38",
+        "name": "八潮市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-39",
+        "name": "富士見市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-40",
+        "name": "三郷市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-41",
+        "name": "蓮田市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-42",
+        "name": "坂戸市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-43",
+        "name": "幸手市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-44",
+        "name": "鶴ヶ島市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-45",
+        "name": "日高市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-46",
+        "name": "吉川市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-47",
+        "name": "ふじみ野市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-48",
+        "name": "白岡市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-49",
+        "name": "北足立郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-50",
+        "name": "入間郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-51",
+        "name": "比企郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-52",
+        "name": "秩父郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-53",
+        "name": "児玉郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-54",
+        "name": "大里郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-55",
+        "name": "南埼玉郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "saitama-56",
+        "name": "北葛飾郡",
+        "group": "その他の市・郡"
+      }
+    ],
+    "source": "https://suumo.jp/chintai/saitama/city/"
+  },
+  {
+    "id": "chiba",
+    "name": "千葉県",
+    "areas": [
+      {
+        "id": "chiba-0",
+        "name": "千葉市中央区",
+        "group": "千葉市"
+      },
+      {
+        "id": "chiba-1",
+        "name": "千葉市花見川区",
+        "group": "千葉市"
+      },
+      {
+        "id": "chiba-2",
+        "name": "千葉市稲毛区",
+        "group": "千葉市"
+      },
+      {
+        "id": "chiba-3",
+        "name": "千葉市若葉区",
+        "group": "千葉市"
+      },
+      {
+        "id": "chiba-4",
+        "name": "千葉市緑区",
+        "group": "千葉市"
+      },
+      {
+        "id": "chiba-5",
+        "name": "千葉市美浜区",
+        "group": "千葉市"
+      },
+      {
+        "id": "chiba-6",
+        "name": "銚子市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-7",
+        "name": "市川市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-8",
+        "name": "船橋市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-9",
+        "name": "館山市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-10",
+        "name": "木更津市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-11",
+        "name": "松戸市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-12",
+        "name": "野田市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-13",
+        "name": "茂原市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-14",
+        "name": "成田市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-15",
+        "name": "佐倉市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-16",
+        "name": "東金市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-17",
+        "name": "旭市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-18",
+        "name": "習志野市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-19",
+        "name": "柏市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-20",
+        "name": "勝浦市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-21",
+        "name": "市原市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-22",
+        "name": "流山市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-23",
+        "name": "八千代市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-24",
+        "name": "我孫子市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-25",
+        "name": "鴨川市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-26",
+        "name": "鎌ケ谷市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-27",
+        "name": "君津市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-28",
+        "name": "富津市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-29",
+        "name": "浦安市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-30",
+        "name": "四街道市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-31",
+        "name": "袖ケ浦市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-32",
+        "name": "八街市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-33",
+        "name": "印西市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-34",
+        "name": "白井市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-35",
+        "name": "富里市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-36",
+        "name": "南房総市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-37",
+        "name": "匝瑳市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-38",
+        "name": "香取市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-39",
+        "name": "山武市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-40",
+        "name": "いすみ市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-41",
+        "name": "大網白里市",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-42",
+        "name": "印旛郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-43",
+        "name": "香取郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-44",
+        "name": "山武郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-45",
+        "name": "長生郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-46",
+        "name": "夷隅郡",
+        "group": "その他の市・郡"
+      },
+      {
+        "id": "chiba-47",
+        "name": "安房郡",
+        "group": "その他の市・郡"
+      }
+    ],
+    "source": "https://suumo.jp/chintai/chiba/city/"
+  }
+]

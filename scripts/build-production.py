@@ -8,7 +8,7 @@ if out.exists():
 out.mkdir(parents=True)
 for p in (root/'g').iterdir():
     if p.is_dir(): shutil.copytree(p, out/p.name)
-    elif p.suffix in {'.html','.css','.js'} and p.name != 'preview-guard.js': shutil.copy2(p,out/p.name)
+    elif p.suffix in {'.html','.css','.js','.php'} and p.name != 'preview-guard.js': shutil.copy2(p,out/p.name)
 # Bring across shared resources that G actually references (including CSS dependencies).
 queue = list(out.rglob('*.html'))+list(out.rglob('*.css'))+list(out.glob('*.js'))
 seen=set()

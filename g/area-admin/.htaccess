@@ -1,0 +1,5 @@
+DirectoryIndex index.php
+Options -Indexes
+<Files "backend.php">
+Require all denied
+</Files>
