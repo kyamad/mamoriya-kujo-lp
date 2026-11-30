@@ -57,6 +57,9 @@ s=s.replace('</head>',gtm+'\n</head>');p.write_text(s)
 (out/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mamoriya-kujo.com/</loc></url><url><loc>https://mamoriya-kujo.com/privacy/</loc></url></urlset>')
 # HTTPS and canonical host; leave ACME validation accessible.
 (out/'.htaccess').write_text('DirectoryIndex index.html\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteCond %{REQUEST_URI} !^/\\.well-known/\nRewriteCond %{HTTPS} !=on [OR]\nRewriteCond %{HTTP_HOST} ^www\\.mamoriya-kujo\\.com$ [NC]\nRewriteRule ^ https://mamoriya-kujo.com%{REQUEST_URI} [R=301,L]\n</IfModule>\n')
+# Normalize public asset permissions instead of preserving private local modes.
+for p in out.rglob('*'):
+    p.chmod(0o755 if p.is_dir() else 0o644)
 archive=out.parent/(out.name+'.zip')
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
     for p in out.rglob('*'):
