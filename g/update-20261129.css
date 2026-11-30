@@ -140,6 +140,6 @@ img[src$="/ttl_list.webp"]{width:100%;height:auto;aspect-ratio:4;object-fit:cove
 /* Scale the consent copy with its banner, rather than the viewport font size. */
 .cost-block{container-type:inline-size}
 .cost-blockbox{top:49%;bottom:auto;right:3%;width:78%}
-.cost-block__text{font-size:2.6cqw;line-height:1.45;margin:0 0 1.8cqw;background:rgba(255,255,255,.88)}
+.cost-block__text{font-size:3cqw;line-height:1.45;margin:0 0 1.8cqw;background:rgba(255,255,255,.88)}
 .cost-block__points{padding:.6cqw .4cqw;flex-wrap:nowrap;border-radius:3cqw}
 .cost-block__points li{font-size:2.35cqw;line-height:1.3;padding:.4cqw 1cqw;margin:0}
