@@ -1,0 +1,6 @@
+DB-IP City Lite, November 2026.
+Source: https://db-ip.com/db/download/ip-to-city-lite
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Modified: extracted Tokyo, Kanagawa, Saitama and Chiba; merged adjacent ranges.
+IP Geolocation by DB-IP: https://db-ip.com

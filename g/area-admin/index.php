@@ -2,7 +2,7 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>対応エリア管理 | まもりや駆除</title><link rel="stylesheet" href="style.css"></head><body>
 <header class="header"><div class="header-inner"><a href="./" class="brand"><img src="logo.png" alt="まもりや駆除"><span>運用管理</span></a><button id="logout" class="secondary">ログアウト</button></div></header>
 <main class="shell"><div class="heading"><div><p class="eyebrow">AREA MANAGEMENT</p><h1>本日の対応エリア</h1><p class="lead">受付できる地域を選んで、LPの案内を更新しましょう。</p></div><a class="preview-link" href="../" target="_blank" rel="noopener">LPを確認する ↗</a></div>
-<div class="demo-note"><span>管理者専用</span>「更新する」を押すと、約30秒以内にLPの受付エリアへ反映されます。</div>
+<div class="demo-note"><span>管理者専用</span>「更新する」を押すと、通常3秒程度でLPの受付エリアへ反映されます。</div>
 <div class="layout"><section class="editor" aria-label="対応エリアの選択"><div class="global-actions"><div><strong>全エリアの一括設定</strong><p>東京・神奈川・埼玉・千葉すべてが対象です</p></div><div class="bulk-buttons"><button id="global-on" class="bulk-btn bulk-on">全エリアをON</button><button id="global-off" class="bulk-btn bulk-off">全エリアをOFF</button></div></div><div id="tabs" class="pref-tabs" role="tablist" aria-label="都道府県"></div>
 <div class="panel"><div class="panel-title"><div><p class="eyebrow">SELECT AREA</p><h2 id="pref-title"></h2></div></div>
 <div class="tools"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="市区郡名で検索" aria-label="市区郡名で検索"></label></div>
