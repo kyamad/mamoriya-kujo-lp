@@ -1,0 +1,15 @@
+// true = ON (表示), false = OFF (非表示)。変更後は再公開してください。
+const G_DISPLAY_SETTINGS = Object.freeze({
+  reviewBanner: false,
+  reviewRatings: false,
+});
+document.documentElement.dataset.reviewBanner = G_DISPLAY_SETTINGS.reviewBanner ? 'on' : 'off';
+document.documentElement.dataset.reviewRatings = G_DISPLAY_SETTINGS.reviewRatings ? 'on' : 'off';
+// Hide the rating from image descriptions too, while preserving its original value for restoration.
+document.addEventListener('DOMContentLoaded', () => {
+  if (G_DISPLAY_SETTINGS.reviewRatings) return;
+  document.querySelectorAll('.hg-voice__img').forEach(image => {
+    image.dataset.originalAlt = image.alt;
+    image.alt = image.alt.replace(/(?:と|し|して)?Google口コミで5\.0評価/g, '');
+  });
+});
