@@ -1,8 +1,9 @@
-/* Isolate the reference capture from the existing A–F application. */
+/* Route standalone designs independently from the A–F application. */
 (function () {
   var query = new URLSearchParams(location.search);
-  if ((query.get('approach') || '').toLowerCase() !== 'g') return;
-  var destination = new URL('g/', location.href);
+  var approach = (query.get('approach') || '').toLowerCase();
+  if (!['g', 'h'].includes(approach)) return;
+  var destination = new URL(approach + '/', location.href);
   destination.hash = location.hash;
   location.replace(destination.href);
 })();
