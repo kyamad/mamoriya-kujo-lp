@@ -16,12 +16,20 @@ function catalog() {
 function all_ids() {
     $ids=[]; foreach(catalog() as $p) foreach($p['areas'] as $a) $ids[]=$a['id']; return $ids;
 }
+function settings_schema() { return json_decode(file_get_contents(__DIR__.'/settings-schema.json'),true); }
+function animal_ids() { return array_column(settings_schema()['animals'],'id'); }
+function normalize_settings($v) {
+    $defaults=animal_ids();$map=[];
+    foreach(all_ids() as $id) $map[$id]=isset($v['areaAnimals'][$id])&&is_array($v['areaAnimals'][$id]) ? array_values(array_intersect($defaults,$v['areaAnimals'][$id])) : $defaults;
+    $display=[];foreach(settings_schema()['display'] as $item) $display[$item['id']]=isset($v['display'][$item['id']])&&is_bool($v['display'][$item['id']]) ? $v['display'][$item['id']] : $item['default'];
+    $v['areaAnimals']=$map;$v['display']=$display;return $v;
+}
 function state_read() {
     $path=AREA_PRIVATE.'/state.json';
-    if (!file_exists($path)) return ['ids'=>all_ids(),'at'=>null,'revision'=>0];
+    if (!file_exists($path)) return normalize_settings(['ids'=>all_ids(),'at'=>null,'revision'=>0]);
     $v=json_decode(file_get_contents($path),true);
     if (!is_array($v) || !isset($v['ids'],$v['revision']) || !is_array($v['ids'])) reply(['error'=>'設定を読み込めません。'],503);
-    return $v;
+    return normalize_settings($v);
 }
 function start_admin() {
     header('Cache-Control: no-store, max-age=0');
@@ -42,7 +50,7 @@ function post_body() {
     $origin=$_SERVER['HTTP_ORIGIN']??'';
     if(!$origin || parse_url($origin,PHP_URL_HOST)!==explode(':',$_SERVER['HTTP_HOST'])[0]) reply(['error'=>'送信元を確認できません。'],403);
     if(stripos($_SERVER['CONTENT_TYPE']??'','application/json')!==0) reply(['error'=>'JSONで送信してください。'],415);
-    $raw=file_get_contents('php://input',false,null,0,20000);$body=json_decode($raw,true);
+    $raw=file_get_contents('php://input',false,null,0,65537);if(strlen($raw)>65536)reply(['error'=>'設定データが大きすぎます。'],413);$body=json_decode($raw,true);
     if(!is_array($body)) reply(['error'=>'送信内容が正しくありません。'],400);
     return $body;
 }

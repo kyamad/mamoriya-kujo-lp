@@ -33,6 +33,12 @@ function rewrite(directory) {
   }
 }
 
+// Auth-free UI demo: local browser storage only. Never shipped by the production builder.
+const demo=path.join(output,'h/manage-preview');
+fs.mkdirSync(demo,{recursive:true});
+for(const file of ['app.js','style.css','logo.png','areas.json','settings-schema.json'])fs.copyFileSync(path.join(root,'g/area-admin',file),path.join(demo,file));
+const demoHtml=fs.readFileSync(path.join(root,'g/area-admin/index.php'),'utf8').replace(/^<\?php[\s\S]*?\?>\s*/,'').replace('<body>','<body data-admin-preview>').replace('<span>管理者専用</span>「更新する」を押すと、通常3秒程度でLPへ反映されます。日付が変わっても設定は維持されます。','<span>UI確認用</span>設定はこのブラウザだけに保存され、H案の確認ページで確認できます。本番には反映されません。');
+fs.writeFileSync(path.join(demo,'index.html'),demoHtml);
 rewrite(output);
 console.log(`GitHub Pages build created: ${output}`);
 

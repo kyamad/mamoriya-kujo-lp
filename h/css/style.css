@@ -3192,3 +3192,6 @@ footer p {
 .geo-credit{font-size:11px}
 @keyframes h-area-scroll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.mk-ticker__track{animation:none}.mk-ticker__viewport{overflow-x:auto}}
+
+[data-display-section][hidden]{display:none!important}.vh .review-platform-logo{display:block;width:76px;height:auto;max-width:100%;margin:0 0 8px}
+.mk-ticker__item .a{color:#990b20;background:#ffedb6;border-radius:16px;padding:0 9px;font-size:14px}

@@ -1,0 +1,54 @@
+{
+  "animals": [
+    {
+      "id": "rat",
+      "label": "ネズミ"
+    },
+    {
+      "id": "bat",
+      "label": "コウモリ"
+    },
+    {
+      "id": "civet",
+      "label": "ハクビシン"
+    },
+    {
+      "id": "weasel",
+      "label": "イタチ"
+    },
+    {
+      "id": "raccoon",
+      "label": "アライグマ"
+    },
+    {
+      "id": "raccoon-dog",
+      "label": "タヌキ"
+    },
+    {
+      "id": "badger",
+      "label": "アナグマ"
+    },
+    {
+      "id": "snake",
+      "label": "ヘビ"
+    },
+    {
+      "id": "bedbug",
+      "label": "トコジラミ"
+    }
+  ],
+  "display": [
+    {
+      "id": "media",
+      "label": "メディア掲載",
+      "description": "セクション・ロゴの追加待ちです。設定は保存できますが、現在のLPには表示されません。",
+      "default": false
+    },
+    {
+      "id": "reviewGoogleLogo",
+      "label": "Google口コミロゴ",
+      "description": "お客様の声の各カードにGoogleロゴを表示します。評価点・星・出典文は追加しません。",
+      "default": false
+    }
+  ]
+}
