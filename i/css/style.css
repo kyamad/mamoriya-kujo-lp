@@ -3628,3 +3628,20 @@ h1 em{letter-spacing:-.05em}.tag strong,.pb strong,.qr strong,.ofc .o2 b,.cert s
 @media(min-width:700px) and (max-width:819px){.ofc,.ofc:hover{--cut:190px;padding-left:26px;padding-right:212px}.ofc .o1 b{font-size:60px}.ofc .o4{right:12px;width:166px;font-size:18px}}
 @media(min-width:1100px){.ofc,.ofc:hover{--cut:240px}.ofc .o1 b{font-size:90px}.ofc .o2 b{font-size:78px}.ofc .o4{font-size:23px;height:76px;margin-top:-38px}}
 @media(max-width:374px){.ofc .o3{font-size:13px;margin:0 16px 24px;white-space:nowrap}.ofc .o2 b{font-size:28px}.ofc .o1 b{font-size:38px}}
+
+/* 受付エリア：本番は管理設定、確認ページは表示サンプル */
+.mk-ticker{display:flex;align-items:center;background:#990b20;color:#fff;overflow:hidden;width:100%;font-size:16px;font-weight:700}
+.mk-ticker[hidden]{display:none!important}
+.mk-ticker__label{padding:12px 16px;flex-shrink:0;background:#c90020;z-index:1}
+.mk-ticker__viewport{flex:1;min-width:0;overflow:hidden}
+.mk-ticker__track{display:flex;width:max-content;padding:7px 0;animation:h-area-scroll var(--area-duration,60s) linear infinite}
+.mk-ticker__group{display:inline-flex;gap:12px;padding-right:12px;flex-shrink:0}
+.mk-ticker__item{display:inline-flex;gap:12px;align-items:center;border-radius:24px;padding:3px 20px;background:#fffbee;color:#242424;white-space:nowrap}
+.mk-ticker__item .d{color:#b8001c}
+.geo-credit{font-size:11px}
+@keyframes h-area-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mk-ticker__track{animation:none}.mk-ticker__viewport{overflow-x:auto}}
+
+
+[data-display-section][hidden]{display:none!important}
+.mk-ticker{background:var(--black);font-size:14px}.mk-ticker__label{background:var(--red);padding:8px 12px}.mk-ticker__item{background:transparent;color:#fff;border-radius:0;padding:0 14px;gap:8px}.mk-ticker__item .d{color:var(--yellow)}.mk-ticker__item .a{color:#fff}.mk-ticker__track{padding:4px 0}

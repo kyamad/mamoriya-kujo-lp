@@ -34,11 +34,19 @@ function rewrite(directory) {
 }
 
 // Auth-free UI demo: local browser storage only. Never shipped by the production builder.
-const demo=path.join(output,'h/manage-preview');
-fs.mkdirSync(demo,{recursive:true});
-for(const file of ['app.js','style.css','logo.png','areas.json','settings-schema.json'])fs.copyFileSync(path.join(root,'g/area-admin',file),path.join(demo,file));
-const demoHtml=fs.readFileSync(path.join(root,'g/area-admin/index.php'),'utf8').replace(/^<\?php[\s\S]*?\?>\s*/,'').replace('<body>','<body data-admin-preview>').replace('<span>管理者専用</span>「更新する」を押すと、通常3秒程度でLPへ反映されます。日付が変わっても設定は維持されます。','<span>UI確認用</span>設定はこのブラウザだけに保存され、H案の確認ページで確認できます。本番には反映されません。');
-fs.writeFileSync(path.join(demo,'index.html'),demoHtml);
+for(const variant of ['h','i']){
+ const demo=path.join(output,variant,'manage-preview');fs.mkdirSync(demo,{recursive:true});
+ for(const file of ['app.js','style.css','logo.png','areas.json','settings-schema.json'])fs.copyFileSync(path.join(root,'g/area-admin',file),path.join(demo,file));
+ let html=fs.readFileSync(path.join(root,'g/area-admin/index.php'),'utf8').replace(/^<\?php[\s\S]*?\?>\s*/,'').replace('<body>','<body data-admin-preview>').replace('<span>管理者専用</span>「更新する」を押すと、通常3秒程度でLPへ反映されます。日付が変わっても設定は維持されます。',`<span>UI確認用</span>設定はこのブラウザだけに保存され、${variant.toUpperCase()}案の確認ページで確認できます。本番には反映されません。`);
+ fs.writeFileSync(path.join(demo,'index.html'),html);
+ if(variant==='i'){
+  const app=path.join(demo,'app.js');fs.writeFileSync(app,fs.readFileSync(app,'utf8').replace('mamoriya-h-admin-preview-v2','mamoriya-i-admin-preview-v2'));
+  const schemaPath=path.join(demo,'settings-schema.json'),schema=JSON.parse(fs.readFileSync(schemaPath,'utf8'));
+  schema.display[0].description='掲載ロゴの追加待ちです。ロゴ追加後に表示を切り替えます。';
+  schema.display[1].label='Google口コミ';schema.display[1].description='実際の口コミデータが登録済みの場合、評価バナーと口コミ欄を表示します。未登録時はONでも表示されません。';
+  fs.writeFileSync(schemaPath,JSON.stringify(schema,null,2));
+ }
+}
 rewrite(output);
 console.log(`GitHub Pages build created: ${output}`);
 
