@@ -3173,3 +3173,9 @@ footer p {
     font-size: 17px;
   }
 }
+
+/* Licensed portrait assets, framed to match the existing voice icons. */
+.vg .voice-photo { display: block; position: relative; overflow: hidden; border-radius: 50%; background: #f6f3ec; }
+.vg .voice-photo img { position: absolute; max-width: none; width: 300%; height: 200%; object-fit: cover; left: -100%; top: -35%; }
+.vg .voice-395455580 img { left: -115%; top: -47%; }
+.vg .voice-816343309 img { left: -151%; top: -22%; }
