@@ -3641,3 +3641,18 @@ h1 em{letter-spacing:-.05em}.tag strong,.pb strong,.qr strong,.ofc .o2 b,.cert s
 
 [data-display-section][hidden]{display:none!important}
 .mk-ticker{background:var(--black);font-size:14px}.mk-ticker__label{background:var(--red);padding:8px 12px}.mk-ticker__item{background:transparent;color:#fff;border-radius:0;padding:0 14px;gap:8px}.mk-ticker__item .d{color:var(--yellow)}.mk-ticker__item .a{color:#fff}.mk-ticker__track{padding:4px 0}
+
+/* Keep consultation text within its column across mobile font metrics. */
+@media(max-width:699px){
+  .cta .w{grid-template-columns:minmax(0,1fr) 32%;column-gap:8px}
+  .cta .ct{min-width:0}
+  .cta .ct h3{white-space:normal;overflow-wrap:anywhere;font-size:clamp(16px,4.3vw,24px);line-height:1.45}
+  .cta .ct h3 em{font-size:1.05em}
+  .cta .ct p{white-space:normal;font-size:clamp(13px,3.5vw,18px)}
+  .cta .op{width:100%;max-width:100%;height:auto;margin:0}
+  .cta .cf b{font-size:clamp(12px,3.15vw,18px);white-space:nowrap}
+  .cta .cf b wbr{display:none}
+  .cta .cf em{font-size:1.5em}
+  .cta .cf span{font-size:clamp(13px,3.5vw,19px)}
+  .fv h1 em{font-size:clamp(58px,19vw,87px);letter-spacing:-.05em}
+}
