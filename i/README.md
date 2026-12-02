@@ -12,7 +12,7 @@ URL: /i/ または ?approach=i。受領版のデザイン・本文を維持し�
 - メディア掲載は制作担当がLPを直接更新します。管理画面からは操作しません。通常のお客様の声10件は維持します。
 - GitHub Pages確認用はnoindex、GTM/GAなし。本番生成時だけGTM-KQGQ6PK3を1回挿入し、GA4 G-WR01HV16LVおよび電話・LINE・TEL_30計測は既存GTMを使用。二重に直接GAを追加しません。
 - 電話: 0120-880-778 / LINE: https://lin.ee/5VPLA9L
-- 本番生成: `python3 scripts/build-production-i.py <新規出力ディレクトリ>`。ZIPには公開停止の設定を含めます。現時点で本番アップロード・公開は未実施。
+- 本番生成: `python3 scripts/build-production-i.py <新規出力ディレクトリ>`。ZIPには公開停止の設定を含めます。2026-12-02に --launch-ready 版を本番公開済み。
 - 本番の既存 mamoriya-area-private（認証・設定）を保持してください。ZIPには含みません。新規設置時のみ管理者初期設定が必要です。
 
 人物・施工写真は受領資料上の生成イメージです。口コミ・価格等は公開前の確認待ちです。
@@ -20,4 +20,13 @@ URL: /i/ または ?approach=i。受領版のデザイン・本文を維持し�
 
 ## 本番採用（2026-12-02）
 
-I案を本番採用。アップロード直後に公開する一式は `python3 scripts/build-production-i.py <新規出力ディレクトリ> --launch-ready` で生成します。オプションなしは従来どおり停止設定付きです。いずれもサーバーへの送信は行いません。公開手順は PRODUCTION-20261202.md を参照。本番はまだ未更新です。
+I案を本番採用。アップロード直後に公開する一式は `python3 scripts/build-production-i.py <新規出力ディレクトリ> --launch-ready` で生成します。オプションなしは従来どおり停止設定付きです。いずれもサーバーへの送信は行いません。公開手順は PRODUCTION-20261202.md を参照。本番は2026-12-02に更新済みです。
+
+## 本番公開の実施結果（2026-12-02）
+
+- https://mamoriya-kujo.com/ をI案へ切り替えました。公開HTMLはv9と完全一致、公開静的ファイル112点も元ファイルと一致。
+- 旧public_htmlは公開ルート外の mamoriya-before-I-20261202 へ退避。証明書用 .well-known は引き継ぎ済み。
+- 旧全ON設定は mamoriya-area-private/state-before-I-20261202.json に退避。config.php（ログイン情報）は変更なし。公開APIは areas: []、revision: 0。今後保存した設定は日付変更でも維持します。
+- スマホ390px・PC1440pxで横はみ出しなし、受付バナー非表示。本番で未選択時はオファーが開かず、両方選択すると開くことを確認。
+- 電話・LINEリンクは指定先、GTM-KQGQ6PK3 と G-WR01HV16LV の実際のスクリプト読み込みを確認。実通話・LINE送信や広告CVのテスト送信はしていません。GA管理画面での受信照合は今回未実施。
+- 管理画面はログイン画面へ正常遷移。backend.phpは403。旧wp-content/・_mock/・assets/は404。
