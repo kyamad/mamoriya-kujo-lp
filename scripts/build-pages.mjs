@@ -42,8 +42,9 @@ for(const variant of ['h','i']){
  if(variant==='i'){
   const app=path.join(demo,'app.js');fs.writeFileSync(app,fs.readFileSync(app,'utf8').replace('mamoriya-h-admin-preview-v2','mamoriya-i-admin-preview-v2'));
   const schemaPath=path.join(demo,'settings-schema.json'),schema=JSON.parse(fs.readFileSync(schemaPath,'utf8'));
-  schema.display[0].description='掲載ロゴの追加待ちです。ロゴ追加後に表示を切り替えます。';
-  schema.display[1].label='Google口コミ';schema.display[1].description='実際の口コミデータが登録済みの場合、評価バナーと口コミ欄を表示します。未登録時はONでも表示されません。';
+  schema.display=[];
+  fs.writeFileSync(path.join(demo,'index.html'),html.replace('受付エリア・害獣とLP表示','受付エリア・害獣').replace('受付・表示管理','受付管理').replace('市区郡ごとの受付害獣と、LPに表示する内容を管理します。','市区郡ごとの受付エリアと受付中の害獣を管理します。').replace(/<section class="panel display-panel".*?<\/section>\n/,''));
+  fs.writeFileSync(app,fs.readFileSync(app,'utf8').replace(/^function renderDisplay\(\).*$/m,'').replace(/^\$\('#display-controls'\).*\n/m,'').replace('renderDisplay();','').replace('LPの受付・表示設定を更新しました','LPの受付設定を更新しました'));
   fs.writeFileSync(schemaPath,JSON.stringify(schema,null,2));
  }
 }

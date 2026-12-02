@@ -12,16 +12,7 @@
   const start=Math.floor(randomStart*areas.length);
   return areas.slice(start).concat(areas.slice(0,start));
  }
- let display={};
- function applyDisplay(){
-  document.querySelectorAll('[data-display-section]').forEach(el=>{
-   const ready=el.hasAttribute('data-media')?!!el.querySelector('img[src]'):el.dataset.displayReady!=='false';
-   el.hidden=display[el.dataset.displaySection]!==true||!ready;
-  });
- }
- document.addEventListener('mamoriya:content-ready',applyDisplay);
  function render(payload){
-  display=payload.display||{};applyDisplay();
   // Presentation and data availability are independent.
   const areas=orderedAreas(payload.areas,payload.prefecture).flatMap(area=>Array.isArray(area.animals)?area.animals.map(animal=>({...area,id:area.id+':'+animal,animal})):[area]);
   const key=payload.date+'|'+payload.revision+'|'+areas.map(a=>a.id+':'+a.label).join(',');if(key===last)return;last=key;
@@ -55,7 +46,7 @@
    const update=()=>{let state={};try{state=JSON.parse(localStorage.getItem('mamoriya-i-admin-preview-v2')||'{}')}catch{}
     const date=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit'}).format(new Date());
     const areas=catalog.flatMap(pref=>pref.areas.filter(area=>!Array.isArray(state.ids)||state.ids.includes(area.id)).map(area=>({id:area.id,label:pref.name+area.name,prefecture:pref.id,animals:schema.animals.filter(animal=>!Array.isArray(state.areaAnimals?.[area.id])||state.areaAnimals[area.id].includes(animal.id)).map(animal=>animal.label)})));
-    render({date,revision:state.revision||0,prefecture:null,areas,display:state.display||{}});
+    render({date,revision:state.revision||0,prefecture:null,areas});
    };
    update();setInterval(update,3000);window.addEventListener('storage',update);
   }).catch(()=>{box.hidden=true;});

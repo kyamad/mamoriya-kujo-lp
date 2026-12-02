@@ -18,13 +18,18 @@ shutil.copytree(root / 'i', out, ignore=shutil.ignore_patterns('*.md'))
 # Keep existing private credentials and ON/OFF state outside this package.
 shutil.copytree(root / 'g/area-admin', out / 'area-admin', ignore=shutil.ignore_patterns('*.md'))
 shutil.copy2(root / 'g/areas-api.php', out / 'areas-api.php')
-# Keep state keys compatible with H while describing I's review section accurately.
+# I manages reception areas and animals only; shared H remains unchanged.
 schema_path=out/'area-admin/settings-schema.json'
 schema=json.loads(schema_path.read_text())
-schema['display'][0]['description']='掲載ロゴの追加待ちです。ロゴ追加後に表示を切り替えます。'
-schema['display'][1]['label']='Google口コミ'
-schema['display'][1]['description']='実際の口コミデータが登録済みの場合、評価バナーと口コミ欄を表示します。未登録時はONでも表示されません。'
+schema['display']=[]
 schema_path.write_text(json.dumps(schema,ensure_ascii=False,indent=2)+'\n')
+admin=out/'area-admin/index.php'
+admin.write_text(re.sub(r'<section class="panel display-panel".*?</section>\n', '', admin.read_text()).replace('受付エリア・害獣とLP表示','受付エリア・害獣').replace('受付・表示管理','受付管理').replace('市区郡ごとの受付害獣と、LPに表示する内容を管理します。','市区郡ごとの受付エリアと受付中の害獣を管理します。'))
+app=out/'area-admin/app.js'
+code=app.read_text()
+code=re.sub(r'^function renderDisplay\(\).*$', '', code, flags=re.M)
+code='\n'.join(line for line in code.split('\n') if not line.startswith("$('#display-controls')"))
+app.write_text(code.replace('renderDisplay();','').replace('LPの受付・表示設定を更新しました','LPの受付設定を更新しました'))
 gtm = '''<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KQGQ6PK3');</script>'''
 noscript = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQGQ6PK3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 for p in out.rglob('*.html'):

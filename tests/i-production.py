@@ -37,3 +37,6 @@ for name in ('backend.php','api.php','geolocation.php','geo-ipv4.bin','geo-ipv6.
 assert len([a for p in json.loads((out/'area-admin/areas.json').read_text()) for a in p['areas']])==205
 assert not list(out.rglob('state.json')) and not list(out.rglob('*credentials*'))
 print('PASS: production tags, preview isolation, CTA destinations, local references, longest warranty, area compatibility, private state exclusion, selected publication mode')
+
+assert not (out/'js/reviews.js').exists() and not (out/'js/reviews-view.js').exists()
+assert [x['id'] for x in json.loads((out/'area-admin/settings-schema.json').read_text())['display']]==[]
