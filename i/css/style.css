@@ -3656,3 +3656,7 @@ h1 em{letter-spacing:-.05em}.tag strong,.pb strong,.qr strong,.ofc .o2 b,.cert s
   .cta .cf span{font-size:clamp(13px,3.5vw,19px)}
   .fv h1 em{font-size:clamp(58px,19vw,87px);letter-spacing:-.05em}
 }
+
+/* Align company rows across all comparison cards. */
+.cmp .m{min-height:128px;display:flex;flex-direction:column;justify-content:center}
+.cmp li{min-height:44px}
