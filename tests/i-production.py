@@ -2,6 +2,7 @@
 from pathlib import Path
 import re, sys, json
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 class Page(HTMLParser):
  def __init__(self,s):
   super().__init__(); self.elements=[];self.text=[];self.feed(s)
@@ -20,7 +21,7 @@ for page in (out/'index.html',out/'privacy/index.html'):
  for tag,el in soup.elements:
   if 'src' not in el and not (tag=='link' and 'href' in el):continue
   ref=el.get('src',el.get('href',''))
-  if not ref.startswith(('http:','https:','data:','#')):assert (page.parent/ref).exists(),ref
+  if not ref.startswith(('http:','https:','data:','#')):assert (page.parent/urlsplit(ref).path).exists(),ref
  for tag,a in soup.elements:
   if tag=='a' and a.get('href','').startswith('tel:'):assert a['href']=='tel:0120880778'
  for tag,a in soup.elements:
