@@ -31,9 +31,9 @@ assert 'googletagmanager.com' not in s and 'data-mode="preview"' in s
 text=''.join(Page(s).text)
 assert not re.search(r'(?<!最長)10年',text)
 assert '7,000' in text
-assert 'R=503' in (out/'.htaccess').read_text()
+assert ('R=503' in (out/'.htaccess').read_text()) == ('--launch-ready' not in sys.argv)
 for name in ('backend.php','api.php','geolocation.php','geo-ipv4.bin','geo-ipv6.bin','areas.json'):
  assert (out/'area-admin'/name).read_bytes()==(root/'g/area-admin'/name).read_bytes()
 assert len([a for p in json.loads((out/'area-admin/areas.json').read_text()) for a in p['areas']])==205
 assert not list(out.rglob('state.json')) and not list(out.rglob('*credentials*'))
-print('PASS: production tags, preview isolation, CTA destinations, local references, longest warranty, area compatibility, private state exclusion, suspension')
+print('PASS: production tags, preview isolation, CTA destinations, local references, longest warranty, area compatibility, private state exclusion, selected publication mode')

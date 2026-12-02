@@ -3,11 +3,15 @@ from pathlib import Path
 import re
 import json
 import shutil
-import sys
 import zipfile
+import argparse
 
 root = Path(__file__).resolve().parents[1]
-out = Path(sys.argv[1]).resolve()
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('output')
+parser.add_argument('--launch-ready', action='store_true', help='Prepare local upload files without the 503 suspension block; does not upload')
+args = parser.parse_args()
+out = Path(args.output).resolve()
 if out.exists():
     raise SystemExit('Use a new empty output directory')
 shutil.copytree(root / 'i', out, ignore=shutil.ignore_patterns('*.md'))
@@ -36,8 +40,8 @@ for p in out.rglob('*.html'):
     p.write_text(s)
 (out / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://mamoriya-kujo.com/sitemap.xml\n')
 (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mamoriya-kujo.com/</loc></url><url><loc>https://mamoriya-kujo.com/privacy/</loc></url></urlset>')
-# Explicit launch approval is required before removing this suspension block.
-(out / '.htaccess').write_text('''ErrorDocument 503 " "
+# Packaging is local only. The server is never changed by this script.
+suspension = '''ErrorDocument 503 " "
 <IfModule mod_headers.c>
 Header always set Cache-Control "no-store, max-age=0"
 </IfModule>
@@ -46,7 +50,8 @@ RewriteEngine On
 RewriteCond %{REQUEST_URI} !^/\\.well-known/
 RewriteRule ^ - [R=503,L]
 </IfModule>
-DirectoryIndex index.html
+'''
+server_config = '''DirectoryIndex index.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{REQUEST_URI} !^/\\.well-known/
@@ -54,7 +59,8 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\\.mamoriya-kujo\\.com$ [NC]
 RewriteRule ^ https://mamoriya-kujo.com%{REQUEST_URI} [R=301,L]
 </IfModule>
-''')
+'''
+(out / '.htaccess').write_text(('' if args.launch_ready else suspension) + server_config)
 for p in out.rglob('*'):
     p.chmod(0o755 if p.is_dir() else 0o644)
 archive = out.with_suffix('.zip')
