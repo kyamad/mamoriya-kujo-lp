@@ -6,6 +6,7 @@ document.querySelectorAll('.q').forEach((box) => {
     box.querySelectorAll(`[data-${key}]`).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     pick[key] = btn.dataset[key];
     if (!pick.a || !pick.h) return;
+    document.getElementById(box.id + '-offer-status').hidden = true;
     const request = pick.a === 'わからない' ? '動物はわかりませんが、調査をお願いします。' : `${pick.a}のことで調査をお願いします。`;
     out.querySelector('small').hidden = true;
     out.querySelector('span').textContent = `「${pick.h}に住んでいます。${request}」`;
@@ -18,7 +19,21 @@ document.querySelectorAll('.q').forEach((box) => {
 (() => {
   const box = document.getElementById('offerBox');
   if (!box) return;
-  document.querySelectorAll('[data-offer]').forEach((b) => b.addEventListener('click', () => box.showModal()));
+  document.querySelectorAll('[data-offer]').forEach((button) => button.addEventListener('click', () => {
+    const guide = document.getElementById(button.dataset.guide);
+    const animal = guide.querySelector('[data-a][aria-pressed="true"]');
+    const home = guide.querySelector('[data-h][aria-pressed="true"]');
+    const status = document.getElementById(guide.id + '-offer-status');
+    if (!animal || !home) {
+      status.hidden = false;
+      const target = guide.querySelector(animal ? '[data-h]' : '[data-a]');
+      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      target.focus({ preventScroll: true });
+      return;
+    }
+    status.hidden = true;
+    box.showModal();
+  }));
   box.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => box.close()));
   box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
 })();

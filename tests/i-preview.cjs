@@ -8,7 +8,15 @@ for(const width of [320,390,700,1440]){
  assert.equal(await p.locator('[data-g]:visible').count(),0);assert.equal(await p.locator('[data-media]:visible').count(),0);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.screenshot({path:`/private/tmp/i-top-${width}.png`});
- for(const q of await p.locator('.q').all()){await q.locator('[data-a]').first().click();await q.locator('[data-h]').first().click();assert.match(await q.locator('.out span').textContent(),/ネズミ/)}
+ // Empty and partial answers must not open the offer; each guide is independent.
+ for(let n=0;n<2;n++){
+  const offer=p.locator('[data-offer]').nth(n),q=p.locator('.q').nth(n);
+  await offer.click();assert.equal(await p.locator('#offerBox').evaluate(e=>e.open),false);
+  await q.locator('[data-a]').first().click();await offer.click();assert.equal(await p.locator('#offerBox').evaluate(e=>e.open),false);
+  await q.locator('[data-h]').first().click();assert.match(await q.locator('.out span').textContent(),/ネズミ/);
+  await offer.click();assert.equal(await p.locator('#offerBox').evaluate(e=>e.open),true);
+  await p.locator('#offerBox [data-close]').first().click();
+ }
  const initial=await p.locator('#voiceList > :visible').count();await p.locator('.vm').click();const all=await p.locator('#voiceList > :visible').count();assert.ok(all>initial);assert.equal(all,10);
  await p.locator('[data-offer]').first().click();assert.equal(await p.locator('#offerBox').evaluate(e=>e.open),true);await p.screenshot({path:`/private/tmp/i-popup-${width}.png`});await p.locator('#offerBox [data-close]').first().click();assert.equal(await p.locator('#offerBox').evaluate(e=>e.open),false);
  for(const d of await p.locator('#faq details').all()){await d.locator('summary').click();assert.equal(await d.evaluate(e=>e.open),true)}
