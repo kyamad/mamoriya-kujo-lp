@@ -26,7 +26,7 @@ function normalize_settings($v) {
 }
 function state_read() {
     $path=AREA_PRIVATE.'/state.json';
-    if (!file_exists($path)) return normalize_settings(['ids'=>all_ids(),'at'=>null,'revision'=>0]);
+    if (!file_exists($path)) return normalize_settings(['ids'=>[],'areaAnimals'=>array_fill_keys(all_ids(),[]),'at'=>null,'revision'=>0]);
     $v=json_decode(file_get_contents($path),true);
     if (!is_array($v) || !isset($v['ids'],$v['revision']) || !is_array($v['ids'])) reply(['error'=>'設定を読み込めません。'],503);
     return normalize_settings($v);

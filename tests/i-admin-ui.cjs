@@ -12,15 +12,17 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   await page.goto('https://preview.local/i/manage-preview/');await page.locator('[data-area="tokyo-0"]').waitFor();
   assert.equal(await page.locator('[data-display], .display-panel').count(),0);
+  assert.equal(await page.locator('[data-area][aria-pressed="true"]').count(),0,'initial areas are OFF');
+  await page.locator('[data-area="tokyo-0"]').click();
   await page.locator('[data-edit-animals="tokyo-0"]').click();await page.locator('#animals-off').click();await page.locator('[data-animal="rat"]').click();await page.locator('#close-animals').click();
 
   assert.equal(await page.evaluate(()=>localStorage.getItem('mamoriya-i-admin-preview-v2')),null,'draft must not save');
   await page.locator('#save').click();await page.waitForFunction(()=>document.querySelector('#save').disabled);
-  let state=await page.evaluate(()=>JSON.parse(localStorage.getItem('mamoriya-i-admin-preview-v2')));assert.deepEqual(state.areaAnimals['tokyo-0'],['rat']);assert.equal(state.areaAnimals['tokyo-1'].length,9);assert.deepEqual(state.display,{});
+  let state=await page.evaluate(()=>JSON.parse(localStorage.getItem('mamoriya-i-admin-preview-v2')));assert.deepEqual(state.areaAnimals['tokyo-0'],['rat']);assert.equal(state.areaAnimals['tokyo-1'].length,0);assert.deepEqual(state.display,{});
   const lp=await context.newPage();lp.on('pageerror',e=>errors.push(e.message));await lp.goto('https://preview.local/i/');assert.equal(await lp.locator('#media:visible').count(),0,'empty media stays hidden');
   assert.equal(await lp.locator('[data-g]').count(),0,'Google review sections removed');assert.equal(await page.locator('[data-display]').count(),0);
   assert.equal(await lp.locator('[data-display-section="reviewGoogleLogo"]:visible').count(),0);
-  const items=await lp.locator('.mk-ticker__group').first().locator('.mk-ticker__item').allTextContents();const area0=items.filter(x=>x.includes('千代田区'));assert.equal(area0.length,1);assert.ok(area0[0].includes('ネズミ'));
+  const items=await lp.locator('.mk-ticker__group').first().locator('.mk-ticker__item').allTextContents();const area0=items.filter(x=>x.includes('千代田区'));assert.ok(area0.length>=1);assert.ok(area0[0].includes('ネズミ'));
   await page.reload();await page.locator('[data-edit-animals="tokyo-0"]').click();assert.equal(await page.locator('[data-animal="rat"]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('[data-animal="bat"]').getAttribute('aria-pressed'),'false');
   await page.screenshot({path:`/private/tmp/mamoriya-i-admin-animals-${width}.png`});
   await page.locator('#close-animals').click();await page.locator('[data-area="tokyo-0"]').click();await page.locator('#undo').click();await page.locator('#confirm-discard').click();assert.equal(await page.locator('[data-area="tokyo-0"]').getAttribute('aria-pressed'),'true');

@@ -45,7 +45,7 @@
   Promise.all([fetch(new URL('areas.json',base)).then(r=>r.json()),fetch(new URL('settings-schema.json',base)).then(r=>r.json())]).then(([catalog,schema])=>{
    const update=()=>{let state={};try{state=JSON.parse(localStorage.getItem('mamoriya-i-admin-preview-v2')||'{}')}catch{}
     const date=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit'}).format(new Date());
-    const areas=catalog.flatMap(pref=>pref.areas.filter(area=>!Array.isArray(state.ids)||state.ids.includes(area.id)).map(area=>({id:area.id,label:pref.name+area.name,prefecture:pref.id,animals:schema.animals.filter(animal=>!Array.isArray(state.areaAnimals?.[area.id])||state.areaAnimals[area.id].includes(animal.id)).map(animal=>animal.label)})));
+    const areas=catalog.flatMap(pref=>pref.areas.filter(area=>Array.isArray(state.ids)&&state.ids.includes(area.id)).map(area=>({id:area.id,label:pref.name+area.name,prefecture:pref.id,animals:schema.animals.filter(animal=>!Array.isArray(state.areaAnimals?.[area.id])||state.areaAnimals[area.id].includes(animal.id)).map(animal=>animal.label)})));
     render({date,revision:state.revision||0,prefecture:null,areas});
    };
    update();setInterval(update,3000);window.addEventListener('storage',update);

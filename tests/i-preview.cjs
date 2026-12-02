@@ -4,7 +4,7 @@ for(const width of [320,390,700,1440]){
  const p=await browser.newPage({viewport:{width,height:900}});let errors=[],missing=[];p.on('pageerror',e=>errors.push(e.message));
  await p.route('https://preview.local/**',r=>{let url=new URL(r.request().url()),rel=url.pathname.slice(1);if(rel.endsWith('/'))rel+='index.html';const file=path.resolve('_site',rel);if(!fs.existsSync(file)){missing.push(rel);return r.fulfill({status:404,body:'missing'})}return r.fulfill({contentType:({'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png'})[path.extname(file)]||'text/plain',body:fs.readFileSync(file)})});
  await p.goto('https://preview.local/i/');await p.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}});
- await p.locator('.mk-ticker__item').first().waitFor();assert.match(await p.locator('.mk-ticker').textContent(),/\d{2}\/\d{2}/);
+ await p.waitForFunction(()=>document.querySelector('.mk-ticker').hidden);assert.equal(await p.locator('.mk-ticker__item').count(),0);
  assert.equal(await p.locator('[data-g]:visible').count(),0);assert.equal(await p.locator('[data-media]:visible').count(),0);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await p.screenshot({path:`/private/tmp/i-top-${width}.png`});
