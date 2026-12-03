@@ -77,3 +77,27 @@
 .mk-payment .heading h2:before{left:-32px}
 .mk-payment .heading h2:after{right:-32px}
 }
+.mk-payment .cash-tile .bank-label{margin-top:16px;padding-top:14px;border-top:1px solid #d9c58e}
+.mk-payment .cash-tile .inside{min-height:220px}
+@media(max-width:699px){.mk-payment .cash-tile .bank-label{margin-top:12px;padding-top:12px}
+}
+.mk-payment .cash-tile .inside.bank-rows{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.mk-payment .pay-row{display:flex;gap:20px;align-items:center;justify-content:center}
+.mk-payment .pay-row+.pay-row{border-top:1px solid #d9c58e;padding-top:14px}
+.mk-payment .pay-row .cashicon{width:65px}
+.mk-payment .pay-row strong{font-size:28px}
+@media(max-width:699px){.mk-payment .pay-row strong{font-size:24px}
+.mk-payment .pay-row .cashicon{width:52px}
+}
+.mk-payment .bank-rows .pay-row{display:grid;grid-template-columns:65px minmax(0,1fr);column-gap:20px;width:330px;max-width:100%;margin-inline:auto;justify-content:normal}
+.mk-payment .bank-rows .pay-row>div{text-align:left}
+.mk-payment .bank-rows .pay-row strong{white-space:nowrap}
+@media(max-width:699px){.mk-payment .bank-rows .pay-row{grid-template-columns:52px minmax(0,1fr);column-gap:16px;width:290px}
+}
+.mk-payment .bank-rows .pay-row{width:315px;grid-template-columns:65px minmax(0,1fr)}
+.mk-payment .bank-rows .pay-row>div{text-align:center}
+.mk-payment .bank-rows .pay-row .cashicon{justify-self:center}
+@media(max-width:699px){.mk-payment .bank-rows .pay-row{width:280px;grid-template-columns:52px minmax(0,1fr)}
+}
+.mk-payment .bank-rows .pay-row:first-child strong{line-height:1.25}
+.mk-payment .bank-rows .pay-row:first-child p{margin-top:3px;line-height:1.4}
