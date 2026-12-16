@@ -3447,8 +3447,19 @@ h1 em{font-size:clamp(70px,22vw,87px)}
 [open]>summary .tm:before{content:"閉じる −"}
 .gl details[open] .tz>span{display:none}.gl details[open] .tz{grid-template-columns:150px;justify-content:center}
 @media(min-width:700px){.fq summary{grid-template-columns:92px minmax(0,1fr)}.fq summary img{width:92px}.tz{grid-template-columns:190px minmax(0,1fr);font-size:18px;gap:24px;padding:18px 24px 4px}.gl summary>b{font-size:22px;padding:16px 24px}.gl details[open] .tz{grid-template-columns:240px}}
-/* メディア（掲載が決まるまで非表示） */
-.md{background:#fff}.md ul{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.md li{border:2px solid #ddd;border-radius:8px;min-height:70px;display:grid;place-content:center;padding:10px}
+/* メディア掲載実績 */
+.md{background:#fffaf0;text-align:center;padding:clamp(36px,5vw,64px) 0}
+.md h2{display:flex;align-items:center;justify-content:center;gap:.55em;color:#b40017;font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.35}
+.md h2::before,.md h2::after{content:"";width:1.25em;border-block:2px solid #d4a138;height:6px}
+.md p{margin:12px 0 22px;line-height:1.7;font-size:clamp(14px,2vw,18px)}
+.md ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1080px;margin:auto;list-style:none;padding:0}
+.md a{display:flex;align-items:center;justify-content:center;height:clamp(76px,13vw,110px);padding:12px 9%;background:white;border:1px solid #dfc588;border-radius:12px;box-shadow:0 3px 0 #e8d8b5}
+.md a:hover,.md a:focus-visible{border-color:#b40017}
+.md a>img,.md .mapion-brand{width:100%;max-width:180px;height:auto}
+.md .mapion-brand{display:flex;align-items:center}
+.md .mapion-brand img{width:61.47%;height:auto}
+.md .mapion-brand img+img{width:38.53%}
+@media(min-width:900px){.md ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.md p br{display:none}}
 footer img{width:230px}
 /* 調整 */
 .pb strong{font-size:clamp(44px,14vw,60px)}
